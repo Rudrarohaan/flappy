@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flappy Bird - Custom Edition</title>
+    <meta name="description" content="Play the classic Flappy Bird game with your own custom bird image and music!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Game Canvas -->
+        <div class="game-wrapper">
+            <canvas id="gameCanvas"></canvas>
+            
+            <!-- Start Screen -->
+            <div id="startScreen" class="screen">
+                <h1 class="game-title">
+                    <span class="flappy">Flappy</span>
+                    <span class="bird">Bird</span>
+                </h1>
+                <p class="subtitle">Custom Edition</p>
+                
+                <div class="upload-section">
+                    <div class="upload-card">
+                        <label for="birdImage" class="upload-label">
+                            <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            <span id="birdImageName">Upload Bird Image</span>
+                        </label>
+                        <input type="file" id="birdImage" accept="image/*">
+                    </div>
+                    
+                    <div class="upload-card">
+                        <label for="bgMusic" class="upload-label">
+                            <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M9 18V5l12-2v13"></path>
+                                <circle cx="6" cy="18" r="3"></circle>
+                                <circle cx="18" cy="16" r="3"></circle>
+                            </svg>
+                            <span id="musicName">Upload Background Music</span>
+                        </label>
+                        <input type="file" id="bgMusic" accept="audio/*">
+                    </div>
+                </div>
+                
+                <button id="startBtn" class="btn btn-primary">
+                    <span>Start Game</span>
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                </button>
+                
+                <div class="instructions">
+                    <p>🎮 Press <kbd>SPACE</kbd> or <kbd>CLICK</kbd> to flap</p>
+                    <p>🎯 Avoid the pipes and fly as far as you can!</p>
+                </div>
+            </div>
+            
+            <!-- Game Over Screen -->
+            <div id="gameOverScreen" class="screen hidden">
+                <h2 class="game-over-title">Game Over!</h2>
+                <div class="score-display">
+                    <div class="score-item">
+                        <span class="score-label">Score</span>
+                        <span id="finalScore" class="score-value">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">Best</span>
+                        <span id="bestScore" class="score-value">0</span>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button id="restartBtn" class="btn btn-primary">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <polyline points="23 4 23 10 17 10"></polyline>
+                            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                        </svg>
+                        <span>Play Again</span>
+                    </button>
+                    <button id="menuBtn" class="btn btn-secondary">
+                        <span>Main Menu</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- HUD -->
+            <div id="hud" class="hud hidden">
+                <div class="score-counter">
+                    <span id="currentScore">0</span>
+                </div>
+                <button id="muteBtn" class="mute-btn">
+                    <svg id="soundOnIcon" class="sound-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    </svg>
+                    <svg id="soundOffIcon" class="sound-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <line x1="23" y1="9" x2="17" y2="15"></line>
+                        <line x1="17" y1="9" x2="23" y2="15"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <audio id="backgroundMusic" loop></audio>
+    
+    <script src="game.js"></script>
+</body>
+</html>
